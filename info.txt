@@ -1,0 +1,45 @@
+activar primero el 
+dotnet run --urls "http://localhost:5000" --project LoginConcurrencyDemo/LoginConcurrencyDemo.csproj
+luego
+C:/Users/itano/Desktop/code/prubas_dockers/.venv/Scripts/python.exe simular_concurrencia.py
+
+output
+('user1', 200, '{"message":"Login exitoso"}')
+('user2', 200, '{"message":"Login exitoso"}')
+('user3', 200, '{"message":"Login exitoso"}')
+
+Program.cs (proyecto .NET)
+configura y arrranca la api web con dos endpints
+/weatherforecast (GET): Devuelve datos de clima simulados (ejemplo por defecto).
+/login (POST): Recibe un JSON con Username y Password, y responde "Login exitoso" si coincide con los usuarios válidos definidos en el código, o 401 si no.
+Los records LoginRequest y WeatherForecast definen la estructura de los datos que recibe y devuelve la API.
+
+
+Dockerfile
+Permite crear una imagen Docker de tu API .NET.
+Usa imágenes oficiales de .NET para compilar y ejecutar la aplicación.
+Expone el puerto 80 (puedes mapearlo al 5000 si lo necesitas).
+El contenedor resultante puede ser desplegado en cualquier entorno compatible con Docker.
+
+k8s-loginconcurrencydemo.yaml
+hace el manifiesto de kubernets, Define un Deployment (3 réplicas de tu API) y un Service tipo LoadBalancer para exponer la API en el clúster.
+para  escalar y balancear la carga de peticiones concurrentes.
+el clusyer  es donde se corre el kubernets, sive para simular_concurrenciay simular en mi `rpyecto
+
+simular_concurrencia.py
+Script en Python para simular múltiples logins concurrentes acompañade de hilos
+y muestra el resultado de cada solicitud.
+
+obj: 
+es decir, carpeta de archivos temporales generados durante la compilación y el desarrollo,
+
+properties:
+contiene archivos de configuración importantes para la aplicación
+en otras palabras: Define cómo se ejecuta la aplicación en desarrollo (puertos, variables de entorno, perfiles de ejecución).
+
+LoginConcurrencyDemo.csproj:
+Define la configuración y dependencias necesarias para compilar y ejecutar la API
+
+
+prubas_dockers: Sirve para agrupar y organizar uno o más proyectos
+configuraciones de compilación,

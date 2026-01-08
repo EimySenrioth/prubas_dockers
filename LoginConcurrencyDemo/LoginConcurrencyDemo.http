@@ -1,0 +1,6 @@
+@LoginConcurrencyDemo_HostAddress = http://localhost:5142
+
+GET {{LoginConcurrencyDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
